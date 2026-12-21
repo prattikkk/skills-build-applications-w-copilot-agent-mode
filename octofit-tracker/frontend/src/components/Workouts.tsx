@@ -1,4 +1,5 @@
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 const userEmail = 'mona@example.com';
@@ -13,6 +14,7 @@ type WorkoutSuggestion = {
 export default function Workouts() {
   const state = useApiData<{ suggestions: WorkoutSuggestion[] }>(
     `/api/workouts/suggestions/${encodeURIComponent(userEmail)}`,
+    getJson<{ suggestions: WorkoutSuggestion[] }>,
   );
 
   return (

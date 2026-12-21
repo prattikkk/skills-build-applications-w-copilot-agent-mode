@@ -1,4 +1,5 @@
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 type Team = {
@@ -8,7 +9,7 @@ type Team = {
 };
 
 export default function Teams() {
-  const state = useApiData<{ teams: Team[] }>('/api/teams');
+  const state = useApiData('/api/teams', getJson<{ teams: Team[] }>);
 
   return (
     <CapabilityCard title="Teams" description="Manage teams and members.">

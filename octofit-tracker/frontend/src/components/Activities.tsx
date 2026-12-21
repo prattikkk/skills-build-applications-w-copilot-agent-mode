@@ -1,4 +1,5 @@
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 type Activity = {
@@ -8,7 +9,7 @@ type Activity = {
 };
 
 export default function Activities() {
-  const state = useApiData<{ activities: Activity[] }>('/api/activities');
+  const state = useApiData('/api/activities', getJson<{ activities: Activity[] }>);
 
   return (
     <CapabilityCard title="Activities" description="Track student activity minutes and points.">
